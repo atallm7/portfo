@@ -38,27 +38,5 @@ uav(){const G=new T.Group();const b=new Board(62,62,{r:5});b.stitch();for(const 
   A.rotation.y=a;G.add(A)}
  const bt=new T.Group();bt.add(mesh(new RB(46,30,118,3,3),mat.wrap));const l=label(['LiPo'],38,19,'#20242e','#dfe6f5',false);l.rotation.x=0;l.position.y=15.1;l.rotation.y=P/2;bt.add(l);bt.position.set(0,-16,0);G.add(bt);
  for(const x of[-38,38])for(const s of[1]){G.add(mesh(new RB(4,48,4,2,1),mat.carbon,x,-24,40),mesh(new RB(4,48,4,2,1),mat.carbon,x,-24,-40),mesh(new RB(5,5,130,2,2),mat.carbon,x,-48,0))}
- G.rotation.y=.28;return{gain:1.8,objs:[G],cam:[-150,265,345],d:1.13,look:[-4,-10,30],fov:41,floor:-50.5,scale:330}},
-deice(){const b=new Board(120,80,{r:3});b.stitch();for(const x of[-56,56])for(const y of[-36,36])b.hole(x,y,1.8,1.4);
- b.pour([[-54,-24],[-30,-24],[-30,30],[-54,30]]).pour([[-28,-30],[30,-30],[30,-3],[-28,-3]]).pour([[-28,-1],[30,-1],[30,26],[-28,26]]).pour([[32,-30],[54,-30],[54,30],[32,30]]);
- for(const y of[-14,10]){for(let i=0;i<5;i++){const x=-20+i*10.4;b.fet(x,y+(y<0?-2:2),y<0?0:P,1.35,'Q'+(y<0?i+1:i+6)).vias(x,y<0?-6.6:4.6,5,2,1.1).chipR(x,y<0?-25:21.5,0,.8)}}
- b.bus(-4,27.6,-30,27.6,4,.6,.22).bus(0,31,26,28.4,6,.6,.22).bus(-26,-27.4,28,-27.4,5,.6,.22);b.lug(-46,-16,3.4).lug(-46,0,3.4).silk('VBUS',-46,-24.7,2.2).silk('RTN',-46,8,2.2).lug(44,-18,3).lug(44,-2,3).lug(44,14,3).silk('HTR A',44,-25.4,1.9).silk('HTR B',44,-9.6,1.9).silk('HTR C',44,6.4,1.9);
- b.shunt(-46,18,0).can(-38,31.5,4,7).can(-28,31.5,4,7).can(-18,31.5,4,7).qfn(-4,31.5,7,['MCU'],0,12).grid(8,31.5,4,3,2.8,2.5).hdr(28,33,6,0,2.5).soic(-16,-34,8,P/2,['GATE DRV'],4,1.27).soic(2,-34,8,P/2,['GATE DRV'],4,1.27).soic(20,-34,8,P/2,['GATE DRV'],4,1.27).caps(-7,-34,3,2.6,P/2,.8).caps(11,-34,3,2.6,P/2,.8).caps(32,-34,3,2.6,P/2,.8).silk('RT1',38,24,1.4).chipR(42,24,0,1.1).chipR(47,24,0,1.1);
- // raised copper busbars
- const bar=(z)=>{b.g.add(mesh(new RB(56,1.6,4,2,.3),mat.copper,1,.9,z))};bar(-.9);
- return{objs:[b.build()],cam:[62,86,112],d:1.17,look:[1,-2,5],fov:33,ap:.9,floor:-7,scale:110}},
-gate(){const b=new Board(58,38,{r:2});b.stitch();b.pour([[-27,-15],[-8,-15],[-8,15],[-27,15]]).pour([[8,-15],[27,-15],[27,15],[8,15]]).slot(0,-14.5,2,7).slot(0,14,2,8);
- const c=b.c;c.strokeStyle='#f1f3f5';c.lineWidth=.2;c.setLineDash([1,.8]);c.beginPath();c.moveTo(0,-10.5);c.lineTo(0,9.6);c.stroke();c.setLineDash([]);
- // planar transformer
- const t=new T.Group();t.add(mesh(new RB(15,2.4,13,2,.4),mat.ferrite,0,1.3),mesh(new RB(15,2.4,13,2,.4),mat.ferrite,0,6.9),mesh(new RB(2.6,4,13,2,.2),mat.ferrite,-6.2,4.1),mesh(new RB(2.6,4,13,2,.2),mat.ferrite,6.2,4.1));for(let i=0;i<4;i++)t.add(mesh(new RB(9,.35,18,2,.17),i%2?mat.flex:mat.copper,0,3+i*.75));b.add(t,0,-3);
- b.soic(0,9.6,16,P/2,['ISO GATE DRV'],7.5,1.27);
- b.fet(-15,-9,0,.8,'Q1').fet(-15,-1.5,0,.8,'Q2').qfn(-22.5,5.5,4,['PWM'],0,7).caps(-23.6,-9,3,3.4,0,1,1).grid(-13.5,6,3,2,2.6,2.4).chipR(12,-10,P/2,1.3).chipR(15.5,-10,P/2,1.3).ind(20.5,-9.5,5,3,'4R7').caps(17,-2.8,4,3,P/2,.95).grid(13,5.6,3,2,2.6,2.6).qfn(20.5,5,3.5,['LDO'],0,5);
- b.hdr(-15,14.6,3,0,2.5).hdr(18,14.6,3,0,2.5,mat.white).silk('24V',-24.6,13,1.8).silk('+18V',8.8,1.9,1.5,'left').silk('-3V',24.6,1,1.5);
- return{gain:1.35,objs:[b.build()],cam:[-30,56,54],d:1.17,look:[0,1,3],fov:32,ap:.5,floor:-5,scale:55}},
-buck(){const b=new Board(88,58,{r:2.5});b.stitch();for(const x of[-40.5,40.5])for(const y of[-25.5,25.5])b.hole(x,y,1.5,1.1);
- const L=[['5V0','2R2',9,-18],['3V3','1R5',8,0],['1V65','R68',7,18]];
- for(const[n,v,s,y]of L){b.pour([[-24,y-7.6],[-4,y-7.6],[-4,y+7.6],[-24,y+7.6]]).pour([[-2,y-7.6],[26,y-7.6],[26,y+7.6],[-2,y+7.6]]);b.caps(-20.5,y,3,3.4,0,1,1).qfn(-12,y,5,['BUCK',n],0,7).ind(3,y,s,4.6,v).caps(13.6,y,3,3.6,0,1.05,1).caps(18,y,3,3.6,0,1.05,1).silk(n,23,y,2.4,'center',-P/2).chipR(-13.5,y+5.2,0,.7).chipR(-10.5,y+5.2,0,.7).chipR(-12,y-5.2,0,.7).bus(28,y,34,y*.55,3,.7,.24)}
- b.bus(33,-4,30,-24,4,.7,.24).bus(33,4,30,24,4,.7,.24);b.hdr(-36,-13,4,P/2,2.5).hdr(-36,8,4,P/2,2.5,mat.black).silk('12V IN',-30,-22,1.8).qfn(35,0,6,['SEQ','WDT'],0,10).grid(35,-15,3,4,2.8,2.5).grid(35,14,3,4,2.8,2.5).can(-29,20,3.4,6).can(-29,-2.5,3.4,6);
- return{objs:[b.build()],cam:[48,68,88],d:1.1,look:[-1,-2,3],fov:33,ap:.7,floor:-6,scale:85}}
+ G.rotation.y=.28;return{gain:1.8,objs:[G],cam:[-150,265,345],d:1.13,look:[-4,-10,30],fov:41,floor:-50.5,scale:330}}
 };
-S.hero=()=>({...S.gpu(),cam:[-52,40,84],look:[4,-4,-4],fov:27,d:1.12,ap:1.1});
